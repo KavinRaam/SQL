@@ -1,3 +1,5 @@
+-- Task 2: DDL, DQL
+
 create database sales_management;
 
 use sales_management;
@@ -355,3 +357,59 @@ SELECT COUNT(*) AS total_products FROM products;
 SELECT COUNT(*) AS total_orders FROM orders;
 SELECT COUNT(*) AS total_orderdetails FROM orderdetails;
 SELECT COUNT(*) AS total_payments FROM payments;
+
+-- Task 4: Aggregate functions & Subqueries
+
+-- Problem 1: Total number of customers
+SELECT COUNT(*) AS total_customers
+FROM customers;
+-- Problem 2: Total amount received from payments
+SELECT SUM(amount) AS total_payments
+FROM payments;
+-- Problem 3: Highest and lowest product purchase prices
+SELECT
+    MAX(buyPrice) AS highest_buy_price,
+    MIN(buyPrice) AS lowest_buy_price
+FROM products;
+
+-- Problem 1: Count products with stock greater than 50
+SELECT COUNT(*) AS total_products
+FROM products
+WHERE quantityInStock > 50;
+-- Problem 2: Total payments made by customer 2001
+SELECT SUM(amount) AS total_payment
+FROM payments
+WHERE customerNumber = 2001;
+-- Problem 3: Average purchase price of Classic Cars
+SELECT AVG(buyPrice) AS average_buy_price
+FROM products
+WHERE productLine = 'Classic Cars';
+
+-- Problem 1: Total customers in each city
+SELECT
+    city,
+    COUNT(*) AS total_customers
+FROM customers
+GROUP BY city;
+-- Problem 2: Total payment amount for each customer
+SELECT
+    customerNumber,
+    SUM(amount) AS total_payment
+FROM payments
+GROUP BY customerNumber;
+-- Problem 3: Average purchase price for each product line
+SELECT
+    productLine,
+    AVG(buyPrice) AS average_buy_price
+FROM products
+GROUP BY productLine;
+
+-- Subqueries:
+SELECT
+    productName,
+    buyPrice
+FROM products
+WHERE buyPrice > (
+    SELECT AVG(buyPrice)
+    FROM products
+);
